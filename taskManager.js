@@ -9,6 +9,15 @@ export class Task {
     this.title = title;
     this.completed = completed;
   }
+  toggle() {
+    return new Task(this.id, this.title, !this.completed);
+  }
+}
 
-  
+export class TaskManager {
+  constructor(initialTasks = []) {
+    this.tasks = [...initialTasks];
+  }
+
+
 }
