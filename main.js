@@ -47,3 +47,28 @@ function renderTasks() {
     taskList.appendChild(taskDiv);
   });
 }
+
+async function handleLoadTasks() {
+  statusMessage.textContent = "Loading tasks...";
+  loadTasksBtn.disabled = true;
+
+  try {
+    const rawData = await fetchTasks();
+    const jsonString = JSON.stringify(rawData);
+    const parsedData = JSON.parse(jsonString);
+
+    const taskInstances = parsedData.map(
+      (item) => new Task(item.id, item.title, item.completed)
+    );
+
+    taskManager.setTasks(taskInstances);
+    renderTasks();
+    statusMessage.textContent = "";
+  } catch (error) {
+    statusMessage.textContent = "Failed to load tasks. Please try again.";
+  } finally {
+    loadTasksBtn.disabled = false;
+  }
+}
+
+loadTasksBtn.addEventListener("click", handleLoadTasks);
